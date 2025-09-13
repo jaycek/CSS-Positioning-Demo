@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Positioning Demo Page</title>
+    
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f8f9fa;
+      }
+
+      /* Header (static by default) */
+      .site-header {
+        background: #0074d9;
+        color: white;
+        padding: 20px;
+        text-align: center;
+      }
+
+      /* Navigation */
+      .main-nav ul {
+        display: flex;
+        justify-content: center;
+        list-style: none;
+        padding: 0;
+        margin: 10px 0 0 0;
+      }
+
+      .main-nav li a {
+        color: white;
+        text-decoration: none;
+        margin: 0 25px;
+      }
+
+      /* Sidebar (sticky) */
+      .sidebar {
+        position: sticky;
+        top: 20px;
+        background: #eee;
+        padding: 20px;
+        float: left;
+        width: 200px;
+        height: 200px;
+        margin: 30px 30px 0 40px;
+        border-radius: 10px;
+        font-weight: bold;
+      }
+
+      /* Main Content (relative) */
+      .content {
+        margin-left: 280px;
+        padding: 40px 40px 0 0;
+        position: relative;
+      }
+      .tooltip {
+        position: relative;
+        display: inline-block;
+        cursor: pointer;
+        color: #0057b7;
+        text-decoration: underline dotted;
+      }
+
+      .tooltiptext {
+        visibility: hidden;
+        width: 220px;
+        background-color: #222;
+        color: #fff;
+        text-align: left;
+        padding: 10px 14px;
+        border-radius: 6px;
+        position: absolute;
+        z-index: 10;
+        bottom: 125%; /* Position above the text */
+        left: 50%;
+        transform: translateX(-50%);
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+      }
+
+      .tooltip:hover .tooltiptext,
+      .tooltip:focus-within .tooltiptext {
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      /* Fixed Button */
+      .fixed-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #2ecc40;
+        color: white;
+        padding: 15px 28px;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+        z-index: 200;
+        box-shadow: 0 4px 14px rgba(44, 204, 64, 0.36);
+      }
+
+      /* Footer */
+      .site-footer {
+        text-align: center;
+        background: #333;
+        color: #fff;
+        padding: 16px 0;
+        position: static;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Welcome to the Positioning Demo</h1>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+    <aside class="sidebar">Sidebar (Sticky)</aside>
+    <main class="content">
+      <p>
+        About CSS Positioning:
+        <span class="tooltip"
+          >What is this?
+          <span class="tooltiptext">
+            This demo shows best practices for CSS positioning:<br />
+            • Static, relative, absolute, fixed, and sticky.<br />
+            • Tooltips appear only when you hover over question marks.
+          </span>
+        </span>
+        Learn more below!
+      </p>
+
+      <p>Scroll down to see the sticky sidebar and the fixed button!</p>
+      <div style="height: 1250px"></div>
+    </main>
+    <button class="fixed-btn">Fixed Contact</button>
+    <footer class="site-footer">&copy; 2025 CSS Positioning Demo</footer>
+  </body>
+</html>
